@@ -48,3 +48,7 @@ def test_hub_total_and_length():
 
     assert len(hub) == 3
     assert hub.total_revenue() == 495
+def test_merge_sort_returns_new_list():
+    items = [42, 7, 19]
+    assert algorithms.merge_sort(items) == [7, 19, 42]
+    assert items == [42, 7, 19]
