@@ -58,6 +58,20 @@ class Parcel:
         self.status = "RETURNED"
         self.history.append(self.status)
 
+    # AI-assisted (Claude), checked by me
+    def to_dict(self):
+        return {
+            "parcel_id": self.parcel_id,
+            "sender": self.sender,
+            "destination": self.destination,
+            "service": self.service,
+            "weight_kg": self.weight_kg,
+            "charge": self.charge()
+        }
+
+    def __repr__(self):
+        return f"{type(self).__name__}('{self.parcel_id}', '{self.destination}', {self.weight_kg} kg, {self.status})"
+
 
 class StandardParcel(Parcel):
     service = "standard"
@@ -78,3 +92,20 @@ class FragileParcel(StandardParcel):
 
     def charge(self):
         return super().charge() + 25
+
+
+# AI-assisted (Claude), checked by me
+TICKETS = {
+    "standard": StandardParcel,
+    "express": ExpressParcel,
+    "fragile": FragileParcel
+}
+
+
+def make_parcel(parcel_id, sender, destination, weight_kg, service):
+    key = service.strip().lower()
+
+    if key not in TICKETS:
+        raise ValueError(f"Unknown service: {service}")
+
+    return TICKETS[key](parcel_id, sender, destination, weight_kg)
