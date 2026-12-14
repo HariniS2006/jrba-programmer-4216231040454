@@ -1,4 +1,5 @@
 import re
+import math
 
 
 class InvalidStatusError(Exception):
@@ -30,3 +31,30 @@ class Parcel:
         self.weight_kg = weight_kg
         self.status = "BOOKED"
         self.history = ["BOOKED"]
+
+    def billable_kg(self):
+        return max(math.ceil(self.weight_kg), 1)
+
+    def charge(self):
+        raise NotImplementedError
+
+
+class StandardParcel(Parcel):
+    service = "standard"
+
+    def charge(self):
+        return 40 + 20 * self.billable_kg()
+
+
+class ExpressParcel(Parcel):
+    service = "express"
+
+    def charge(self):
+        return 60 + 30 * self.billable_kg()
+
+
+class FragileParcel(StandardParcel):
+    service = "fragile"
+
+    def charge(self):
+        return super().charge() + 25
