@@ -1,3 +1,4 @@
+import heapq
 def binary_search(sorted_items, target):
     """Search for a target in a sorted list using binary search."""
 
@@ -126,5 +127,39 @@ def build_graph(rows):
 
 
 def shortest_route(graph, start, end):
-    """TODO: one-line description."""
-    raise NotImplementedError
+    """Find the shortest route between two towns using Dijkstra's algorithm."""
+
+    # Part 1: Check special cases
+    if start not in graph:
+        raise ValueError(f"Unknown town: {start}")
+
+    if end not in graph:
+        raise ValueError(f"Unknown town: {end}")
+
+    if start == end:
+        return (0, [start])
+
+    # Part 2: Search
+    queue = [(0, start, [start])]
+    visited = set()
+
+    while queue:
+        km, town, path = heapq.heappop(queue)
+
+        if town == end:
+            return (km, path)
+
+        if town in visited:
+            continue
+
+        visited.add(town)
+
+        for neighbour, distance in graph[town].items():
+            if neighbour not in visited:
+                heapq.heappush(
+                    queue,
+                    (km + distance, neighbour, path + [neighbour])
+                )
+
+    # Part 3: No route found
+    return (None, [])

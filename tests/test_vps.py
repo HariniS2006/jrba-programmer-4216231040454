@@ -58,3 +58,7 @@ def test_find_duplicates():
 
 def test_top_k_zero_is_empty():
     assert algorithms.top_k_heaviest([("VPS1001", 2.5)], 0) == []
+def test_unknown_town_raises():
+    graph = algorithms.build_graph([("Karur", "Namakkal", 45)])
+    with pytest.raises(ValueError):
+        algorithms.shortest_route(graph, "Trichy", "Karur")
