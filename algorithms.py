@@ -107,8 +107,22 @@ def top_k_heaviest(parcels, k):
 
 
 def build_graph(rows):
-    """TODO: one-line description."""
-    raise NotImplementedError
+    """Build a two-way graph of towns and road distances."""
+
+    graph = {}
+
+    for town_a, town_b, km in rows:
+
+        if town_a not in graph:
+            graph[town_a] = {}
+
+        if town_b not in graph:
+            graph[town_b] = {}
+
+        graph[town_a][town_b] = km
+        graph[town_b][town_a] = km
+
+    return graph
 
 
 def shortest_route(graph, start, end):
