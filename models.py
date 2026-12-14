@@ -38,6 +38,26 @@ class Parcel:
     def charge(self):
         raise NotImplementedError
 
+    def advance(self):
+        steps = {
+            "BOOKED": "IN_TRANSIT",
+            "IN_TRANSIT": "OUT_FOR_DELIVERY",
+            "OUT_FOR_DELIVERY": "DELIVERED"
+        }
+
+        if self.status not in steps:
+            raise InvalidStatusError("Cannot move from " + self.status)
+
+        self.status = steps[self.status]
+        self.history.append(self.status)
+
+    def mark_returned(self):
+        if self.status not in ("IN_TRANSIT", "OUT_FOR_DELIVERY"):
+            raise InvalidStatusError("Cannot return from " + self.status)
+
+        self.status = "RETURNED"
+        self.history.append(self.status)
+
 
 class StandardParcel(Parcel):
     service = "standard"
