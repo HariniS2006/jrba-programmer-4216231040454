@@ -95,7 +95,7 @@ class FragileParcel(StandardParcel):
 
 
 # AI-assisted (Claude), checked by me
-TICKETS = {
+SERVICES = {
     "standard": StandardParcel,
     "express": ExpressParcel,
     "fragile": FragileParcel
@@ -105,10 +105,10 @@ TICKETS = {
 def make_parcel(parcel_id, sender, destination, weight_kg, service):
     key = service.strip().lower()
 
-    if key not in TICKETS:
+    if key not in SERVICES:
         raise ValueError(f"Unknown service: {service}")
 
-    return TICKETS[key](parcel_id, sender, destination, weight_kg)
+    return SERVICES[key](parcel_id, sender, destination, weight_kg)
 # AI-assisted (Claude), checked by me
 class Hub:
     def __init__(self, name):
