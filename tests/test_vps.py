@@ -26,3 +26,5 @@ def test_summary_command(capsys):
 # ---- my own tests below ----
 def test_round_up_kg_heavier_parcel():
     assert billing.round_up_kg(7.2) == 8
+def test_discount_starts_at_5000():
+    assert billing.discount_percent(5000) == 5
