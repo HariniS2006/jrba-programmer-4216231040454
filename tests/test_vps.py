@@ -39,3 +39,12 @@ def test_add_line_starts_new_list():
 def test_invoice_total_counts_every_line():
     result = billing.invoice_total([{"amount": 3000}, {"amount": 2500}])
     assert result["subtotal"] == 5500
+def test_hub_total_and_length():
+    hub = models.Hub("Trichy")
+
+    hub.add(models.make_parcel("VPS1001", "A", "Madurai", 2.5, "standard"))
+    hub.add(models.make_parcel("VPS1002", "B", "Thanjavur", 0.8, "express"))
+    hub.add(models.make_parcel("VPS1003", "C", "Karur", 12, "fragile"))
+
+    assert len(hub) == 3
+    assert hub.total_revenue() == 495

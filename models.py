@@ -109,3 +109,55 @@ def make_parcel(parcel_id, sender, destination, weight_kg, service):
         raise ValueError(f"Unknown service: {service}")
 
     return TICKETS[key](parcel_id, sender, destination, weight_kg)
+# AI-assisted (Claude), checked by me
+class Hub:
+    def __init__(self, name):
+        self.name = name
+        self.parcels = {}
+
+    def add(self, parcel):
+        if parcel.parcel_id in self.parcels:
+            raise ValueError(f"Duplicate parcel id: {parcel.parcel_id}")
+
+        self.parcels[parcel.parcel_id] = parcel
+
+    def find(self, parcel_id):
+        return self.parcels.get(parcel_id)
+
+    def __len__(self):
+        return len(self.parcels)
+
+    def __iter__(self):
+        return iter(self.parcels.values())
+
+    # AI-assisted (Claude), checked by me
+    def parcels_for(self, destination):
+        result = []
+
+        for p in self:
+            if p.destination == destination:
+                result.append(p)
+
+        return result
+
+    # AI-assisted (Claude), checked by me
+    def count_by_status(self):
+        counts = {}
+
+        for p in self:
+            if p.status not in counts:
+                counts[p.status] = 0
+
+            counts[p.status] += 1
+
+        return counts
+
+    # AI-assisted (Claude), checked by me
+    def total_revenue(self):
+        total = 0
+
+        for p in self:
+            if p.status != "RETURNED":
+                total += p.charge()
+
+        return total
