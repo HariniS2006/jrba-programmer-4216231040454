@@ -32,3 +32,7 @@ def test_chargeable_weight_uses_higher():
     assert billing.chargeable_weight(2, 40, 30, 20) == 5
 def test_parse_amount_with_comma():
     assert billing.parse_amount("Rs 1,250") == 1250
+def test_add_line_starts_new_list():
+    billing.add_line("Parcel VPS1001", 100)
+    lines = billing.add_line("Parcel VPS1002", 90)
+    assert len(lines) == 1
