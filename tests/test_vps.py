@@ -52,3 +52,9 @@ def test_merge_sort_returns_new_list():
     items = [42, 7, 19]
     assert algorithms.merge_sort(items) == [7, 19, 42]
     assert items == [42, 7, 19]
+def test_find_duplicates():
+    assert algorithms.find_duplicates(["B", "A", "B", "A", "C"]) == ["A", "B"]
+
+
+def test_top_k_zero_is_empty():
+    assert algorithms.top_k_heaviest([("VPS1001", 2.5)], 0) == []

@@ -50,16 +50,60 @@ def merge_sort(items, key=None):
     result.extend(right[j:])
 
     return result
+def find_duplicates(ids):
+    """Return IDs that appear more than once."""
+
+    seen = set()
+    repeated = set()
+
+    for id in ids:
+        if id in seen:
+            repeated.add(id)
+        else:
+            seen.add(id)
+
+    return sorted(repeated)
+def top_k_heaviest(parcels, k):
+    """Return the IDs of the k heaviest parcels."""
+
+    if k <= 0:
+        return []
+
+    sorted_parcels = merge_sort(
+        parcels,
+        key=lambda p: (-p[1], p[0])
+    )
+
+    return [p[0] for p in sorted_parcels[:k]]
 
 
 def find_duplicates(ids):
-    """TODO: one-line description."""
-    raise NotImplementedError
+    """Return IDs that appear more than once."""
+
+    seen = set()
+    repeated = set()
+
+    for id in ids:
+        if id in seen:
+            repeated.add(id)
+        else:
+            seen.add(id)
+
+    return sorted(repeated)
 
 
 def top_k_heaviest(parcels, k):
-    """TODO: one-line description."""
-    raise NotImplementedError
+    """Return the IDs of the k heaviest parcels."""
+
+    if k <= 0:
+        return []
+
+    sorted_parcels = merge_sort(
+        parcels,
+        key=lambda p: (-p[1], p[0])
+    )
+
+    return [p[0] for p in sorted_parcels[:k]]
 
 
 def build_graph(rows):
