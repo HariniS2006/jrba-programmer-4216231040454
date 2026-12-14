@@ -62,3 +62,7 @@ def test_unknown_town_raises():
     graph = algorithms.build_graph([("Karur", "Namakkal", 45)])
     with pytest.raises(ValueError):
         algorithms.shortest_route(graph, "Trichy", "Karur")
+def test_export_creates_file(tmp_path):
+    output = tmp_path / "out" / "report.json"
+    assert vps.main(["export", "data/bookings.csv", str(output)]) == 0
+    assert output.exists()

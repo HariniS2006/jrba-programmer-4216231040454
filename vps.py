@@ -1,7 +1,11 @@
 import argparse
 import sys
 import csv
+import json
+import os
+
 from models import Hub, make_parcel
+from algorithms import build_graph, shortest_route
 # AI-assisted (Claude), checked by me
 def load_bookings(path):
     hub = Hub("Tiruchirappalli")
@@ -50,8 +54,20 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
 
+    # SUMMARY command
     s = commands.add_parser("summary")
     s.add_argument("path")
+
+    # EXPORT command
+    e = commands.add_parser("export")
+    e.add_argument("path")
+    e.add_argument("output")
+
+    # ROUTE command
+    r = commands.add_parser("route")
+    r.add_argument("start")
+    r.add_argument("end")
+    r.add_argument("--roads", default="data/roads.csv")
 
     args = parser.parse_args(argv)
 
@@ -78,8 +94,59 @@ def main(argv=None):
                 f"standard={counts['standard']}"
             )
 
-    except FileNotFoundError:
-        print(f"Error: file not found: {args.path}", file=sys.stderr)
+        elif args.command == "export":
+            hub, rejected = load_bookings(args.path)
+
+            data = {
+                "valid_count": len(hub),
+                "rejected": rejected,
+                "total_charge": hub.total_revenue(),
+                "parcels": [p.to_dict() for p in hub]
+            }
+
+            os.makedirs(
+                os.path.dirname(args.output) or ".",
+                exist_ok=True
+            )
+
+            with open(args.output, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2)
+
+            print(f"Wrote {args.output} ({len(hub)} parcels)")
+
+        elif args.command == "route":
+            rows = []
+
+            with open(args.roads, newline="", encoding="utf-8") as f:
+                reader = csv.reader(f)
+                next(reader)
+
+                for row in reader:
+                    if row:
+                        rows.append(
+                            (row[0], row[1], int(row[2]))
+                        )
+
+            graph = build_graph(rows)
+
+            distance, towns = shortest_route(
+                graph,
+                args.start,
+                args.end
+            )
+
+            if distance is None:
+                print(f"No route from {args.start} to {args.end}")
+            else:
+                route = " -> ".join(towns)
+                print(f"{route} ({distance} km)")
+
+    except FileNotFoundError as e:
+        print(f"Error: file not found: {e.filename}", file=sys.stderr)
+        return 1
+
+    except ValueError as e:
+        print(f"Error: {e}", file=sys.stderr)
         return 1
 
     return 0
