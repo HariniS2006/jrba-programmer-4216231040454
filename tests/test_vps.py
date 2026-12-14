@@ -30,3 +30,5 @@ def test_discount_starts_at_5000():
     assert billing.discount_percent(5000) == 5
 def test_chargeable_weight_uses_higher():
     assert billing.chargeable_weight(2, 40, 30, 20) == 5
+def test_parse_amount_with_comma():
+    assert billing.parse_amount("Rs 1,250") == 1250
