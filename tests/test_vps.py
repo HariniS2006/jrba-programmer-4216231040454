@@ -36,3 +36,6 @@ def test_add_line_starts_new_list():
     billing.add_line("Parcel VPS1001", 100)
     lines = billing.add_line("Parcel VPS1002", 90)
     assert len(lines) == 1
+def test_invoice_total_counts_every_line():
+    result = billing.invoice_total([{"amount": 3000}, {"amount": 2500}])
+    assert result["subtotal"] == 5500
