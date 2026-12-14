@@ -13,9 +13,18 @@ cd jrba-programmer-4216231040454
 python -m venv .venv
 ```
 
-3. Activate the virtual environment:
-```
+3. Activate the virtual environment
+
+**Windows:**
+
+```bash
 .venv\Scripts\activate
+```
+
+**Mac/Linux:**
+
+```bash
+source .venv/bin/activate
 ```
 
 4. Install the required packages:

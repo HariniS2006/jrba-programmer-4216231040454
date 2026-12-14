@@ -4,6 +4,7 @@ import algorithms
 import billing
 import models
 import vps
+from billing import add_line, invoice_total
 
 
 def test_binary_search_finds_item():
@@ -66,3 +67,9 @@ def test_export_creates_file(tmp_path):
     output = tmp_path / "out" / "report.json"
     assert vps.main(["export", "data/bookings.csv", str(output)]) == 0
     assert output.exists()
+def test_add_line_output_works_with_invoice_total():
+    lines = add_line("Laptop", 50000)
+
+    result = invoice_total(lines)
+
+    assert result["subtotal"] == 50000

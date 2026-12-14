@@ -1,4 +1,5 @@
 import heapq
+# AI-assisted: Used Claude's guidance to implement binary search.
 def binary_search(sorted_items, target):
     """Search for a target in a sorted list using binary search."""
 
@@ -18,6 +19,7 @@ def binary_search(sorted_items, target):
             high = mid - 1
 
     return -1
+# AI-assisted: Used Claude's guidance to implement stable merge sort.
 
 def merge_sort(items, key=None):
     """Sort items using stable merge sort."""
@@ -51,32 +53,7 @@ def merge_sort(items, key=None):
     result.extend(right[j:])
 
     return result
-def find_duplicates(ids):
-    """Return IDs that appear more than once."""
-
-    seen = set()
-    repeated = set()
-
-    for id in ids:
-        if id in seen:
-            repeated.add(id)
-        else:
-            seen.add(id)
-
-    return sorted(repeated)
-def top_k_heaviest(parcels, k):
-    """Return the IDs of the k heaviest parcels."""
-
-    if k <= 0:
-        return []
-
-    sorted_parcels = merge_sort(
-        parcels,
-        key=lambda p: (-p[1], p[0])
-    )
-
-    return [p[0] for p in sorted_parcels[:k]]
-
+# AI-assisted: Used Claude's guidance to implement duplicate detection using sets.
 
 def find_duplicates(ids):
     """Return IDs that appear more than once."""
@@ -91,6 +68,7 @@ def find_duplicates(ids):
             seen.add(id)
 
     return sorted(repeated)
+# AI-assisted: Used Claude's guidance to find the top k heaviest parcels.
 
 
 def top_k_heaviest(parcels, k):
@@ -105,8 +83,7 @@ def top_k_heaviest(parcels, k):
     )
 
     return [p[0] for p in sorted_parcels[:k]]
-
-
+# AI-assisted: Used Claude's guidance to build a two-way graph of towns.
 def build_graph(rows):
     """Build a two-way graph of towns and road distances."""
 
@@ -124,6 +101,7 @@ def build_graph(rows):
         graph[town_b][town_a] = km
 
     return graph
+# AI-assisted: Used Claude's guidance to implement Dijkstra's shortest route algorithm.
 
 
 def shortest_route(graph, start, end):

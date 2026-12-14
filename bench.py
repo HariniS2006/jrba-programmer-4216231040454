@@ -1,8 +1,7 @@
-# TODO Task 1: time list, binary_search and set look-ups for 4 sizes of n
 import random
 import time
 from algorithms import binary_search
-
+# AI-assisted: Used Claude's guidance to implement benchmarking of list, binary search and set lookups.
 
 for n in [1000, 10000, 100000, 1000000]:
 
